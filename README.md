@@ -9,11 +9,11 @@ Proyek ini bertujuan untuk mensimulasikan pergerakan harga saham **PT Jasa Marga
 Berikut adalah struktur direktori dari repositori ini:
 
 *   📂 **`main/`**
-    *   📄 [JSMR_18bulan.csv](file:///c:/Users/LENOVO/Documents/GitHub/simulasi-pergerakan-harga-saham-jsmr-dengan-model-binomial-dalam-bidang-infrastruktur-dan-teknologi/main/JSMR_18bulan.csv) - Dataset harga saham harian JSMR selama periode 18 bulan.
-    *   📓 [kode-simulasi-pergerakan-harga-saham-jsmr-dengan-model-binomial-dalam-bidang-infrastruktur-dan-teknologi.ipynb](file:///c:/Users/LENOVO/Documents/GitHub/simulasi-pergerakan-harga-saham-jsmr-dengan-model-binomial-dalam-bidang-infrastruktur-dan-teknologi/main/kode-simulasi-pergerakan-harga-saham-jsmr-dengan-model-binomial-dalam-bidang-infrastruktur-dan-teknologi.ipynb) - Jupyter Notebook berisi implementasi kode Python untuk pemrosesan data, perhitungan parameter, simulasi Monte Carlo, dan evaluasi hasil.
+    *   📄 `JSMR_18bulan.csv` - Dataset harga saham harian JSMR selama periode 18 bulan.
+    *   📓 `kode-simulasi-pergerakan-harga-saham-jsmr-dengan-model-binomial-dalam-bidang-infrastruktur-dan-teknologi.ipynb` - Jupyter Notebook berisi implementasi kode Python untuk pemrosesan data, perhitungan parameter, simulasi Monte Carlo, dan evaluasi hasil.
 *   📂 **`laporan/`**
-    *   📕 [laporan-simulasi-pergerakan-harga-saham-jsmr-dengan-model-binomial-dalam-bidang-infrastruktur-dan-teknologi.pdf](file:///c:/Users/LENOVO/Documents/GitHub/simulasi-pergerakan-harga-saham-jsmr-dengan-model-binomial-dalam-bidang-infrastruktur-dan-teknologi/laporan/laporan-simulasi-pergerakan-harga-saham-jsmr-dengan-model-binomial-dalam-bidang-infrastruktur-dan-teknologi.pdf) - Laporan lengkap analisis pergerakan saham JSMR.
-    *   📊 [ppt-simulasi-pergerakan-harga-saham-jsmr-dengan-model-binomial-dalam-bidang-infrastruktur-dan-teknologi.pptx](file:///c:/Users/LENOVO/Documents/GitHub/simulasi-pergerakan-harga-saham-jsmr-dengan-model-binomial-dalam-bidang-infrastruktur-dan-teknologi/laporan/ppt-simulasi-pergerakan-harga-saham-jsmr-dengan-model-binomial-dalam-bidang-infrastruktur-dan-teknologi.pptx) - Presentasi ringkas proyek simulasi.
+    *   📕 `laporan-simulasi-pergerakan-harga-saham-jsmr-dengan-model-binomial-dalam-bidang-infrastruktur-dan-teknologi.pdf` - Laporan lengkap analisis pergerakan saham JSMR.
+    *   📊 `ppt-simulasi-pergerakan-harga-saham-jsmr-dengan-model-binomial-dalam-bidang-infrastruktur-dan-teknologi.pptx` - Presentasi ringkas proyek simulasi.
 
 ---
 
@@ -69,5 +69,5 @@ pip install numpy pandas matplotlib
 
 ### Langkah-Langkah Penggunaan
 1. Kloning repositori ini ke komputer lokal Anda.
-2. Navigasikan ke folder `main/` dan buka file [kode-simulasi-pergerakan-harga-saham-jsmr-dengan-model-binomial-dalam-bidang-infrastruktur-dan-teknologi.ipynb](file:///c:/Users/LENOVO/Documents/GitHub/simulasi-pergerakan-harga-saham-jsmr-dengan-model-binomial-dalam-bidang-infrastruktur-dan-teknologi/main/kode-simulasi-pergerakan-harga-saham-jsmr-dengan-model-binomial-dalam-bidang-infrastruktur-dan-teknologi.ipynb) menggunakan Jupyter Notebook atau VS Code.
+2. Navigasikan ke folder `main/` dan buka file `kode-simulasi-pergerakan-harga-saham-jsmr-dengan-model-binomial-dalam-bidang-infrastruktur-dan-teknologi.ipynb` menggunakan Jupyter Notebook atau VS Code.
 3. Jalankan seluruh sel kode secara berurutan untuk melihat visualisasi pohon binomial, simulasi lintasan harga Monte Carlo, interval kepercayaan 95%, dan metrik analisis kesalahan.

@@ -135,18 +135,3 @@ Mengukur potensi kerugian return harian ekstrem:
 1.  **Validitas Model**: Model Binomial CRR (setelah volatilitas dikoreksi) dan Geometric Brownian Motion (GBM) memiliki akurasi cakupan risiko (**ICP > 99%**) dan estimasi drawdown yang sangat realistis untuk saham sektor infrastruktur seperti JSMR.
 2.  **Model Rekomendasi**: **GBM** merupakan model terbaik untuk proyeksi jangka menengah karena pergerakan kontinu stokastiknya menempatkan harga aktual di persentil tengah (**44.60%**) dan mampu memodelkan tail-risk harian secara dinamis (tidak membatasi nilai ES = VaR seperti pada model diskrit Binomial).
 3.  **Keterbatasan**: Asumsi volatilitas konstan dalam model ini mengabaikan fenomena *volatility clustering* yang terdeteksi pada grafik return. Pemodelan masa depan dapat ditingkatkan menggunakan model volatilitas dinamis seperti **GARCH**.
-
----
-
-## 🛠️ Cara Menjalankan
-
-### Persyaratan Sistem
-Pastikan Anda telah menginstal pustaka Python berikut:
-```bash
-pip install numpy pandas matplotlib scipy statsmodels
-```
-
-### Langkah-Langkah Penggunaan
-1. Kloning repositori ini.
-2. Navigasikan ke folder `main/` dan buka file `notebook.ipynb` menggunakan Jupyter Notebook atau VS Code.
-3. Jalankan seluruh sel kode secara berurutan untuk melihat hasil analisis statistik lengkap, visualisasi pohon binomial, simulasi lintasan Monte Carlo, perbandingan interval kepercayaan, dan metrik risiko keuangan.

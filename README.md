@@ -1,104 +1,95 @@
 # Simulasi Pergerakan Harga Saham JSMR dengan Model Binomial dan Geometric Brownian Motion
 
-Proyek ini bertujuan untuk mensimulasikan pergerakan harga saham **PT Jasa Marga (Persero) Tbk (JSMR)** menggunakan tiga pendekatan: **Model Binomial Cox-Ross-Rubinstein (CRR)**, **Model Binomial Pendekatan Empiris**, dan **Geometric Brownian Motion (GBM)**. Analisis ini diuji secara statistik dan dievaluasi menggunakan metrik risiko keuangan untuk memberikan analisis yang mendalam dan kredibel bagi kebutuhan *Data Analyst* / *Quantitative Analyst*.
+Proyek ini menganalisis dan mensimulasikan pergerakan harga saham **PT Jasa Marga (Persero) Tbk (JSMR)** menggunakan tiga pendekatan kuantitatif: **Model Binomial Cox-Ross-Rubinstein (CRR)**, **Model Binomial Pendekatan Empiris**, dan **Geometric Brownian Motion (GBM)**. Evaluasi dilakukan berbasis pengujian statistik dan metrik risiko keuangan stokastik.
 
 ---
 
-## 📂 Struktur Proyek
+## Struktur Direktori
 
-Berikut adalah struktur direktori dari repositori ini:
-
-*   📂 **`main/`**
-    *   📄 `JSMR_18bulan.csv` - Dataset harga saham harian JSMR selama periode 18 bulan.
-    *   📓 `notebook.ipynb` - Jupyter Notebook berisi implementasi lengkap Python untuk pemrosesan data, uji statistik stasioneritas & normalitas, estimasi parameter, simulasi Monte Carlo (1.000 iterasi), serta analisis risiko stokastik.
-    *   📂 `images/` - Kumpulan grafik dan plot visual hasil komputasi.
-*   📂 **`laporan/`**
-    *   📕 `laporan-simulasi-pergerakan-harga-saham-jsmr-dengan-model-binomial-dalam-bidang-infrastruktur-dan-teknologi.pdf` - Laporan lengkap analisis.
-    *   📊 `ppt-simulasi-pergerakan-harga-saham-jsmr-dengan-model-binomial-dalam-bidang-infrastruktur-dan-teknologi.pptx` - Presentasi ringkas proyek.
+* **`main/`**
+  * `JSMR_18bulan.csv`: Dataset harga saham harian JSMR (periode 18 bulan).
+  * `notebook.ipynb`: Jupyter Notebook berisi pemrosesan data, uji stasioneritas & normalitas, estimasi parameter, simulasi Monte Carlo (1.000 iterasi), dan kalkulasi risiko stokastik.
+  * `images/`: Visualisasi grafik hasil komputasi.
+* **`laporan/`**
+  * `laporan-simulasi-pergerakan-harga-saham-jsmr-dengan-model-binomial-dalam-bidang-infrastruktur-dan-teknologi.pdf`: Laporan proyek.
+  * `ppt-simulasi-pergerakan-harga-saham-jsmr-dengan-model-binomial-dalam-bidang-infrastruktur-dan-teknologi.pptx`: Slide presentasi.
 
 ---
 
-## 📈 Alur Analisis & Metodologi
+## Metodologi Analisis
 
 ### 1. Pembagian Data (Data Split)
-Data saham harian JSMR dibagi menjadi:
-*   **Data Training**: 12 bulan pertama (260 hari perdagangan) untuk estimasi parameter volatilitas ($\sigma$), drift ($\mu$), dan faktor pergerakan.
-*   **Data Testing**: 6 bulan terakhir (130 hari perdagangan) sebagai data pembanding aktual untuk mengukur tingkat akurasi simulasi.
+- **Data Training**: 12 bulan pertama (260 hari bursa) untuk estimasi parameter volatilitas ($\sigma$), drift ($\mu$), dan faktor pergerakan harga.
+- **Data Testing**: 6 bulan terakhir (130 hari bursa) sebagai pembanding linier data aktual untuk pengujian validasi model.
 
-### 2. Eksplorasi Data & Pengujian Statistik (EDA Lanjutan)
-Untuk memvalidasi kelayakan asumsi model terhadap data riil, dilakukan:
-*   **Uji Normalitas (Jarque-Bera)**: Menguji apakah return harian berdistribusi normal. Hasil uji menunjukkan return JSMR memiliki karakteristik *fat-tails* (excess kurtosis > 0) dan menolak H0 (tidak berdistribusi normal sempurna).
-*   **Uji Stasioneritas (Augmented Dickey-Fuller)**: Membuktikan bahwa log return harian bersifat stasioner ($p < 0.05$).
-*   **Rolling Volatility**: Menganalisis pergerakan volatilitas historis (window 20 hari) untuk mengamati adanya fenomena *volatility clustering*.
+### 2. Pengujian Statistik Data (EDA)
+- **Uji Normalitas (Jarque-Bera)**: Menguji sebaran log return harian ($H_0$: distribusi normal).
+- **Uji Stasioneritas (Augmented Dickey-Fuller)**: Memastikan log return harian stasioner ($p < 0.05$).
+- **Rolling Volatility**: Evaluasi dinamika volatilitas bergerak (window 20 hari) untuk mengidentifikasi fenomena *volatility clustering*.
 
 ### 3. Estimasi Parameter Model
 
-#### A. Metode Cox-Ross-Rubinstein (CRR) - Terkoreksi
-Faktor kenaikan ($u$) dan penurunan ($d$) didasarkan pada volatilitas tahunan ($\sigma_{annual}$):
-*   **Time Step ($\Delta t$)**: $1/252$ (1 hari bursa dari 252 hari setahun).
-*   **Volatilitas Tahunan**: $\sigma_{annual} = \sigma_{daily} \cdot \sqrt{252}$.
-*   **Faktor Pergerakan**:
-    $$u = e^{\sigma_{annual} \sqrt{\Delta t}} = e^{\sigma_{daily}}$$
-    $$d = e^{-\sigma_{annual} \sqrt{\Delta t}} = \frac{1}{u}$$
-*   **Probabilitas Risk-Neutral Naik ($p$)**:
-    $$p = \frac{e^{r_{daily}} - d}{u - d}$$
-    Di mana $r_{daily} = r_{annual} / 252$ (menggunakan suku bunga Bank Indonesia 2024 sebesar 6%).
+#### A. Model Binomial Cox-Ross-Rubinstein (CRR)
+Faktor pergerakan naik ($u$) dan turun ($d$) dihitung menggunakan volatilitas tahunan ($\sigma_{annual}$):
+- **Time Step ($\Delta t$)**: $1/252$ (1 hari bursa dari 252 hari setahun).
+- **Volatilitas Tahunan**: $\sigma_{annual} = \sigma_{daily} \cdot \sqrt{252}$.
+- **Faktor Pergerakan**:
+  $$u = e^{\sigma_{annual} \sqrt{\Delta t}} = e^{\sigma_{daily}}$$
+  $$d = e^{-\sigma_{annual} \sqrt{\Delta t}} = \frac{1}{u}$$
+- **Probabilitas Risk-Neutral ($p$)**:
+  $$p = \frac{e^{r_{daily}} - d}{u - d}$$
+  Di mana $r_{daily} = r_{annual} / 252$ (suku bunga acuan BI 2024 = 6%).
 
-#### B. Pendekatan Empiris
-Parameter diekstraksi langsung dari pola return historis aktual:
-*   **Faktor Kenaikan Empiris ($u_{emp}$)**: Rata-rata return ($S_t / S_{t-1}$) saat harga mengalami kenaikan ($\ge 1$).
-*   **Faktor Penurunan Empiris ($d_{emp}$)**: Rata-rata return ($S_t / S_{t-1}$) saat harga mengalami penurunan ($< 1$).
-*   **Probabilitas Naik Empiris ($p_{emp}$)**: Proporsi frekuensi hari di mana return berharga positif ($\ge 1$) terhadap total hari observasi.
+#### B. Model Binomial Pendekatan Empiris
+Parameter diekstraksi dari frekuensi dan rata-rata return historis:
+- **Faktor Kenaikan Empiris ($u_{emp}$)**: Rata-rata return ($S_t / S_{t-1}$) saat harga mengalami kenaikan ($\ge 1$).
+- **Faktor Penurunan Empiris ($d_{emp}$)**: Rata-rata return ($S_t / S_{t-1}$) saat harga mengalami penurunan ($< 1$).
+- **Probabilitas Naik ($p_{emp}$)**: Rasio frekuensi hari ber-return positif terhadap total observasi.
 
 #### C. Geometric Brownian Motion (GBM)
-Model kontinu standar industri keuangan:
-*   **Drift Harian ($\mu$)**: $\mu = \text{mean}(log\_returns) + \frac{\sigma_{daily}^2}{2}$.
-*   **Volatilitas Harian ($\sigma$)**: Standar deviasi log return training.
-*   **Persamaan Proyeksi**:
-    $$S_t = S_{t-1} \cdot e^{(\mu - 0.5 \cdot \sigma^2) + \sigma \cdot Z_t}, \quad Z_t \sim N(0, 1)$$
+Model kontinu stokastik standar pasar keuangan:
+- **Drift Harian ($\mu$)**: $\mu = \text{mean}(log\_returns) + \frac{\sigma_{daily}^2}{2}$.
+- **Volatilitas Harian ($\sigma$)**: Standar deviasi log return training.
+- **Persamaan Proyeksi**:
+  $$S_t = S_{t-1} \cdot e^{(\mu - 0.5 \cdot \sigma^2) + \sigma \cdot Z_t}, \quad Z_t \sim N(0, 1)$$
 
 ---
 
-## 📊 Hasil dan Pembahasan
+## Hasil & Pembahasan
 
 ### 1. Karakteristik Return & Distribusi Volatilitas
-Uji statistik dan eksplorasi data log return saham JSMR menghasilkan kesimpulan penting:
-*   **Volatilitas**: Volatilitas harian JSMR pada periode training tercatat sebesar `2.058%` atau sekitar `32.67%` jika ditahunkan (*annualized*).
-*   **Stasioneritas (ADF Test)**: Nilai statistik ADF sebesar `-17.4325` dengan $p\text{-value} = 4.758 \times 10^{-30}$ (sangat di bawah alpha 5%). Hal ini membuktikan log return saham stasioner (bebas tren temporal) dan layak digunakan dalam model stokastik.
-*   **Normalitas (Jarque-Bera Test)**: Statistik JB sebesar `26.4078` dengan $p\text{-value} = 1.843 \times 10^{-6}$ (menolak H0). Hasil ini didukung oleh nilai *skewness* positif `0.1162` dan *excess kurtosis* `1.6010` yang menegaskan adanya distribusi ekor gemuk (*leptokurtic* / *fat-tails*).
-*   **Volatility Clustering**: Grafik *Rolling Volatility* 20 hari menunjukkan fluktuasi volatilitas yang dinamis (tidak konstan), mengindikasikan adanya kelompok-kelompok periode volatilitas tinggi dan rendah di pasar bursa nyata.
+- **Volatilitas Harian**: Volatilitas harian JSMR pada data latih tercatat `2,058%` (`32,67%` *annualized*).
+- **Stasioneritas (ADF Test)**: Nilai statistik ADF `-17,4325` ($p\text{-value} = 4,758 \times 10^{-30}$) menolak hipotesis nol. Log return bersifat stasioner.
+- **Normalitas (Jarque-Bera Test)**: Nilai statistik JB `26,4078` ($p\text{-value} = 1,843 \times 10^{-6}$) menolak normalitas. *Skewness* positif `0,1162` dan *excess kurtosis* `1,6010` menunjukkan distribusi *leptokurtic* (*fat-tails*).
+- **Volatility Clustering**: Rolling volatility 20-hari mengonfirmasi tingginya variasi volatilitas temporal di pasar bursa.
 
 ![Eksplorasi Data & Statistik Return](main/images/eda_plots.png)
 
 ---
 
-### 2. Pohon Binomial (Binomial Tree)
-Visualisasi pohon binomial CRR menggambarkan spektrum kemungkinan pergerakan harga saham JSMR dari hari ke-0 hingga ke-129. 
-*   **Cabang Pohon**: Semakin bertambah hari bursa, lebar cabang binomial semakin meluas secara eksponensial untuk menggambarkan ketidakpastian masa depan yang kian besar.
-*   **Ekspektasi Teoritis**: Nilai rata-rata teoritis pohon binomial (*risk-neutral expectation*) cenderung bergerak linier meningkat mengikuti tren positif bebas risiko ($r_{daily}$), sedangkan harga aktual mengalami fluktuasi riil pasar yang cenderung turun setelah hari ke-40.
+### 2. Konstruksi Pohon Binomial
+Visualisasi pohon binomial CRR menggambarkan rentang probabilitas harga dari hari ke-0 hingga ke-129. Seiring bertambahnya langkah waktu, cabang binomial meluas untuk mencerminkan akumulasi ketidakpastian.
 
 ![Pohon Binomial CRR vs Aktual](main/images/binomial_tree.png)
 
 ---
 
-### 3. Simulasi Monte Carlo (Proyeksi Lintasan Harga)
-Dengan melakukan 1.000 iterasi lintasan acak sepanjang 130 hari bursa:
-*   **Metode Binomial CRR (Terkoreksi)**: Dengan rentang faktor pergerakan ($u \approx 1.0208$ dan $d \approx 0.9796$), simulasi menghasilkan penyebaran lintasan yang realistis dan lebar. Rata-rata lintasan akhir berada pada **Rp 4,125.81**.
-*   **Metode Binomial Empiris**: Memiliki faktor kenaikan lebih kecil ($u \approx 1.0139$, $d \approx 0.9844$). Lintasan Monte Carlo yang dihasilkan cenderung lebih padat dan sempit, dengan rata-rata lintasan akhir berada pada **Rp 3,688.95**.
-*   **Model Geometric Brownian Motion (GBM)**: Lintasan kontinu stokastik GBM menghasilkan penyebaran sebaran harga yang halus dan dinamis, dengan rata-rata lintasan akhir berada pada **Rp 3,664.94** (paling mendekati harga aktual akhir Rp 3,470.00).
+### 3. Proyeksi Monte Carlo
+Simulasi 1.000 iterasi lintasan acak sepanjang 130 hari bursa menghasilkan perbandingan berikut:
+- **Binomial CRR**: Rata-rata harga akhir lintasan berada pada **Rp 4.125,81** dengan faktor pergerakan ($u \approx 1,0208$, $d \approx 0,9796$).
+- **Binomial Empiris**: Rata-rata harga akhir lintasan berada pada **Rp 3.688,95** ($u \approx 1,0139$, $d \approx 0,9844$).
+- **Geometric Brownian Motion (GBM)**: Rata-rata harga akhir lintasan berada pada **Rp 3,664,94**, paling mendekati nilai penutupan aktual (**Rp 3.470,00**).
 
 ![Monte Carlo Proyeksi Lintasan](main/images/simulation_paths.png)
 
-Perbandingan visual di bawah ini menunjukkan proyeksi rata-rata beserta batas interval kepercayaan 95% dari masing-masing model terhadap pergerakan harga aktual.
+Interval kepercayaan 95%:
 
 ![Proyeksi Interval Kepercayaan 95%](main/images/projections_ci.png)
 
 ---
 
-### 4. Analisis Distribusi Harga Akhir ($S_T$)
-Histogram di bawah ini menyajikan frekuensi persebaran harga penutupan simulasi pada hari ke-130:
-*   **Posisi Harga Aktual**: Harga aktual akhir sebesar **Rp 3,470.00** berada pada persentil **23.60%** pada CRR, **36.20%** pada Empiris, dan **44.60%** pada GBM.
-*   **Akurasi Distribusi**: Nilai persentil GBM yang paling mendekati **50%** menunjukkan bahwa model GBM adalah model proyeksi terbaik karena harga aktual berada tepat di tengah-tengah rentang probabilitas puncak simulasi.
+### 4. Evaluasi Distribusi Harga Akhir ($S_T$)
+Harga aktual akhir **Rp 3.470,00** berada pada persentil **23,60%** (CRR), **36,20%** (Empiris), dan **44,60%** (GBM). Posisi persentil GBM yang mendekati **50%** menunjukkan keunggulan model GBM dalam menempatkan realisasi data di titik puncak distribusi simulasi.
 
 ![Distribusi Harga Akhir Simulasi](main/images/final_price_dist.png)
 
@@ -106,32 +97,27 @@ Histogram di bawah ini menyajikan frekuensi persebaran harga penutupan simulasi 
 
 ### 5. Pengukuran Risiko Stokastik
 
-Sebagai Data Analyst, evaluasi model didasarkan pada metrik risiko stokastik berikut:
-
 #### A. Interval Coverage Probability (ICP) 95%
-ICP mengukur seberapa sering harga aktual berada di dalam selang kepercayaan 95% model.
-*   **Binomial CRR**: **99.23%** (sangat aman).
-*   **Binomial Empiris**: **97.69%** (sangat presisi mendekati target 95%).
-*   **GBM Model**: **100.00%** (semua pergerakan aktual tertampung di dalam batas risiko).
+- **Binomial CRR**: **99,23%**
+- **Binomial Empiris**: **97,69%**
+- **GBM**: **100,00%**
 
 #### B. Maximum Drawdown (MDD)
-MDD mengukur risiko penurunan maksimum dari puncak ke palung sepanjang masa testing:
-*   **Harga Aktual**: memiliki penarikan maksimum sebesar **-18.11%**.
-*   **Hasil Simulasi**: Rata-rata MDD simulasi CRR sebesar `-23.29%`, Empiris `-21.46%`, dan GBM `-27.04%`. Semua model berhasil mengantisipasi risiko penurunan riil, dengan GBM bertindak paling konservatif/aman dalam mengestimasi potensi kerugian terburuk.
+- **Data Aktual**: **-18,11%**
+- **Simulasi (Rata-rata MDD)**: CRR `-23,29%`, Empiris `-21,46%`, GBM `-27,04%`. Seluruh model mampu memproyeksikan estimasi kerugian maksimum yang konservatif.
 
 ![Distribusi Maximum Drawdown Simulasi vs Aktual](main/images/mdd_dist.png)
 
 #### C. Value at Risk (VaR) & Expected Shortfall (ES) 95% Harian
-Mengukur potensi kerugian return harian ekstrem:
-*   **Aktual**: VaR harian 95% sebesar **2.25%** dengan rata-rata kerugian di bawah batas tersebut (Expected Shortfall) sebesar **3.59%**.
-*   **Analisis Kuantitatif**:
-    *   Model **Binomial (CRR & Empiris)** memiliki nilai VaR dan ES yang identik (CRR: `2.04%`, Empiris: `1.57%`). Hal ini merupakan keterbatasan struktural dari model binomial diskrit yang hanya mengizinkan dua status pergerakan per langkah, sehingga tidak dapat memodelkan ekor distribusi return (*leptokurtic*) secara dinamis.
-    *   Model **GBM** menghasilkan estimasi risiko ekor yang dinamis (VaR 95%: `3.43%` & ES 95%: `4.26%`) karena dibangun di atas distribusi normal kontinu yang mampu memproyeksikan kerugian lebih besar dengan lebih baik.
+- **Data Aktual**: VaR 95% harian = **2,25%**, Expected Shortfall = **3,59%**.
+- **Perbandingan Model**:
+  - Model Binomial diskrit menghasilkan nilai VaR dan ES yang identik (CRR: `2,04%`, Empiris: `1,57%`) karena keterbatasan struktur 2-cabang per langkah waktu.
+  - Model GBM memodelkan risiko ekor secara dinamis dengan VaR 95% `3,43%` dan ES 95% `4,26%`.
 
 ---
 
-## 📝 Kesimpulan Analisis
+## Kesimpulan
 
-1.  **Validitas Model**: Model Binomial CRR (setelah volatilitas dikoreksi) dan Geometric Brownian Motion (GBM) memiliki akurasi cakupan risiko (**ICP > 99%**) dan estimasi drawdown yang sangat realistis untuk saham sektor infrastruktur seperti JSMR.
-2.  **Model Rekomendasi**: **GBM** merupakan model terbaik untuk proyeksi jangka menengah karena pergerakan kontinu stokastiknya menempatkan harga aktual di persentil tengah (**44.60%**) dan mampu memodelkan tail-risk harian secara dinamis (tidak membatasi nilai ES = VaR seperti pada model diskrit Binomial).
-3.  **Keterbatasan**: Asumsi volatilitas konstan dalam model ini mengabaikan fenomena *volatility clustering* yang terdeteksi pada grafik return. Pemodelan masa depan dapat ditingkatkan menggunakan model volatilitas dinamis seperti **GARCH**.
+1. Model Binomial CRR dan Geometric Brownian Motion (GBM) terbukti efektif dalam membatasi risiko proyeksi (**ICP > 99%**) dan memberikan estimasi drawdown yang aman bagi saham JSMR.
+2. Model **GBM** merupakan model proyeksi terbaik untuk jangka menengah karena menghasilkan distribusi harga akhir yang presisi (persentil **44,60%**) dan menangkap kerugian ekstrim (*tail-risk*) secara kontinu.
+3. Keterbatasan utama model-model ini terletak pada asumsi volatilitas konstan yang tidak menangkap efek *volatility clustering*. Pengembangan selanjutnya dapat mengintegrasikan model volatilitas dinamis seperti **GARCH**.
